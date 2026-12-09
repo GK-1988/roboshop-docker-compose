@@ -1,0 +1,102 @@
+services:
+  mongodb:
+    image: mongo:1.0.0
+    build: ./mongodb
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    networks:
+      - roboshop
+
+  redis:
+    image: redis:1.0.0
+    build: ./redis
+    container_name: redis
+    ports:
+      - "6379:6379"
+    networks:
+      - roboshop
+
+  # mysql:  
+  #   image: mysql:1.0.0
+  #   build: ./mysql
+  #   container_name: mysql
+  #   ports:
+  #     - "3306:3306"
+  #   networks:
+  #     - roboshop
+
+  # rabbitmq:
+  #   image: rabbitmq:1.0.0
+  #   build: ./rabbitmq
+  #   container_name: rabbitmq
+  #   ports: 
+  #     - "5672:5672"
+  #     - "8080:8080" 
+  #   networks:
+  #     - roboshop    
+      
+  # catalogue:
+  #   image: catalogue:1.0.0
+  #   build: ./catalogue
+  #   container_name: catalogue
+  #   ports:
+  #     - "8080:8080"
+  #   networks:
+  #     - roboshop
+  #   depends_on:
+  #     - mongodb
+
+  # user:
+  #   image: user:1.0.0
+  #   build: ./user
+  #   container_name: user
+  #   ports:
+  #     - "8081:8080"
+  #   networks:
+  #     - roboshop
+  #   depends_on:
+  #     - mysql
+
+  # cart:
+  #   image: cart:1.0.0
+  #   build: ./cart
+  #   container_name: cart
+  #   ports:
+  #     - "8082:8080"
+  #   networks:
+  #     - roboshop
+  #   depends_on:
+  #     - redis
+
+  # shipping:
+  #   image: shipping:1.0.0
+  #   build: ./shipping
+  #   container_name: shipping
+  #   ports:
+  #     - "8083:8080"
+  #   networks:
+  #     - roboshop
+  #   depends_on:
+  #     - mysql
+  #     - rabbitmq
+
+  # payment:
+  #   image: payment:1.0.0
+  #   build: ./payment
+  #   container_name: payment
+  #   ports:
+  #     - "8084:8080"
+  #   networks:
+  #     - roboshop
+
+  # frontend:
+  #   image: frontend:1.0.0
+  #   build: ./frontend
+  #   container_name: frontend
+  #   ports:
+  #     - "80:80"
+  #   networks:
+  #     - roboshop
+
+ 
