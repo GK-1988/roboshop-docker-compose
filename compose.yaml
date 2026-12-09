@@ -7,10 +7,7 @@ services:
       - "27017:27017"
     networks:
       - roboshop
-# networks:
-#   default:
-#     driver: bridge
-#     name: roboshop
+
        
 
   redis:
@@ -21,6 +18,12 @@ services:
       - "6379:6379"
     networks:
       - roboshop
+
+networks:
+  roboshop:
+    driver: bridge
+   
+    
 
   # mysql:  
   #   image: mysql:1.0.0
