@@ -5,10 +5,12 @@ services:
     container_name: mongodb
     ports:
       - "27017:27017"
-networks:
-  default:
-    driver: bridge
-    name: roboshop
+    networks:
+      - roboshop
+# networks:
+#   default:
+#     driver: bridge
+#     name: roboshop
        
 
   redis:
@@ -17,10 +19,8 @@ networks:
     container_name: redis
     ports:
       - "6379:6379"
-networks:
-  default:
-    driver: bridge
-    name: roboshop
+    networks:
+      - roboshop
 
   # mysql:  
   #   image: mysql:1.0.0
