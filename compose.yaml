@@ -1,0 +1,138 @@
+services:
+  mongodb:
+    image: krishna226/mongodb:1.0.0
+    build: ./mongodb
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    networks:
+      - roboshop    
+  redis:
+    image: krishna226/redis:1.0.0
+    build: ./redis
+    container_name: redis
+    ports:
+      - "6379:6379"
+    networks:
+      - roboshop
+  catalogue:
+    image: krishna226/catalogue:1.0.0
+    build: ./catalogue
+    container_name: catalogue
+    ports:
+      - "8080:8080"
+    environment:
+      MONGO_URL: "mongodb://mongodb:27017/catalogue"
+    networks:
+      - roboshop
+    depends_on:
+      - mongodb
+  user:
+    image: krishna226/user:1.0.0
+    build: ./user
+    container_name: user
+    ports:
+      - "8081:8080"
+    networks:
+      - roboshop
+    environment:
+      REDIS_URL: "redis://redis:6379"
+      MONGO_URL: "mongodb://mongodb:27017/users"
+    depends_on:
+      - redis
+      - mongodb 
+  cart:
+    image: krishna226/cart:1.0.0
+    build: ./cart
+    container_name: cart
+    ports:
+      - "8082:8080"
+    networks:
+      - roboshop
+    environment:
+      REDIS_HOST: "redis"
+      CATALOGUE_HOST: "catalogue"
+      CATALOGUE_PORT: "8080"
+  
+  mysql:  
+    image: krishna226/mysql:1.0.0
+    build: ./mysql
+    container_name: mysql
+    ports:
+      - "3306:3306"
+    networks:
+      - roboshop
+    environment:
+      MYSQL_ROOT_PASSWORD: "RoboShop@1"
+
+  rabbitmq:
+    image: krishna226/rabbitmq:1.0.0
+    build: ./rabbitmq
+    container_name: rabbitmq
+    ports: 
+      - "5672:5672"
+      - "8080:8080" 
+    networks:
+      - roboshop 
+    environment:
+      RABBITMQ_DEFAULT_USER: "roboshop"
+      RABBITMQ_DEFAULT_PASS: "roboshop123"
+    
+  shipping:
+    image: krishna226/shipping:1.0.0
+    build: ./shipping
+    container_name: shipping
+    ports:
+      - "8083:8080"
+    networks:
+      - roboshop
+    environment:
+      CART_ENDPOINT: "cart:8080"
+      DB_HOST: "mysql"
+      DB_USER: "shipping"
+      DB_PASSWORD: "RoboShop@1"
+    depends_on:
+      - mysql      
+
+  payment:
+    image: krishna226/payment:1.0.0
+    build: ./payment
+    container_name: payment
+    ports:
+      - "8084:8080"
+    networks:
+      - roboshop
+    environment:
+      CART_HOST: "cart"
+      CART_PORT: "8080"
+      USER_HOST: "user"
+      USER_PORT: "8080"
+      AMQP_HOST: "rabbitmq"
+      AMQP_USER: "roboshop"
+      AMQP_PASS: "roboshop123"
+    depends_on:
+      - rabbitmq
+
+  frontend:
+    image: krishna226/frontend:1.0.0
+    build: ./frontend
+    container_name: frontend
+    ports:
+      - "80:80"
+    networks:
+      - roboshop
+    depends_on:
+      - catalogue
+      - user
+      - cart
+      - shipping
+      - payment
+
+networks:
+  roboshop:
+    driver: bridge  
+    
+
+  
+
+ 
